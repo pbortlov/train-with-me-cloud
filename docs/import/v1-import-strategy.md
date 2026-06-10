@@ -1,7 +1,11 @@
 # V1 Import Strategy
 
-V2 imports historical data from a V1 JSON backup exported by the root static app.
-It must not read or modify V1 browser storage directly.
+V2 imports historical data from a V1 JSON backup exported by the independent
+[`train-with-me`](https://github.com/pbortlov/train-with-me) application. It
+must not read or modify V1 browser storage directly.
+
+The supported wire shape and coordinated change procedure are defined in the
+[V1 backup compatibility contract](../compatibility/v1-backup-contract.md).
 
 ## Import Flow
 

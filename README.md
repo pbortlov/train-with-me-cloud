@@ -67,4 +67,6 @@ Imported V1 history should be treated as historical data and marked so coaches
 cannot directly edit it.
 
 See [the V1 import strategy](docs/import/v1-import-strategy.md) for the
-compatibility contract.
+import flow and the
+[V1 backup compatibility contract](docs/compatibility/v1-backup-contract.md)
+for the versioned cross-repository boundary.
