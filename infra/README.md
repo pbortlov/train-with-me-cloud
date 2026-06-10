@@ -80,3 +80,7 @@ future cluster deployment and should be reviewed before use:
 - Replace image references.
 - Replace example secret values.
 - Confirm route hostnames and storage settings.
+
+See the
+[operational ownership inventory](../docs/deployment/operational-ownership-inventory.md)
+before creating repository secrets, publishing images, or applying manifests.

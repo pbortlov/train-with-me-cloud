@@ -55,6 +55,8 @@ The local compose stack also includes the frontend container on port `8080`.
 
 V2 is not intended to run on GitHub Pages because it requires backend and
 database services. Container and OpenShift assets live under `infra/`.
+Configuration names and unresolved external settings are tracked in the
+[operational ownership inventory](docs/deployment/operational-ownership-inventory.md).
 
 ## V1 Data Migration Direction
 
