@@ -4,7 +4,7 @@ Local container and future OpenShift assets for Train With Me Cloud.
 
 ## Local Podman Compose
 
-From `apps/train-with-me-cloud/infra/`:
+From `infra/`:
 
 ```text
 podman compose -f compose.yaml up --build

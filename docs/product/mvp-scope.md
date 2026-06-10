@@ -7,8 +7,8 @@ backup import.
 
 ## In Scope
 
-- React, Vite, TypeScript, and PWA frontend under `apps/train-with-me-cloud/`.
-- FastAPI backend under `apps/train-with-me-cloud/`.
+- React, Vite, TypeScript, and PWA frontend under `frontend/`.
+- FastAPI backend under `backend/`.
 - PostgreSQL persistence.
 - Local container workflow before OpenShift deployment.
 - User registration and login.
@@ -38,7 +38,7 @@ marked as not coach-editable.
 
 ## Initial Success Criteria
 
-- V1 remains deployable from the repository root.
+- V1 remains independently deployable from its own repository.
 - V2 can run locally with containers.
 - Backend tests cover health checks, permissions, imports, and core entities.
 - Frontend can authenticate, select a training space, and show workouts and

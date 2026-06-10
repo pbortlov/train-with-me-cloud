@@ -1,0 +1,25 @@
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.npm/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Python environments, caches, and packaging output
+backend/.venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/build/
+backend/*.egg-info/
+**/__pycache__/
+*.py[cod]
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+

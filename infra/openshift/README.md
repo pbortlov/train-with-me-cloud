@@ -15,7 +15,7 @@ OpenShift. They are intentionally generic and use placeholder image names.
 
 ## Apply Order
 
-From `apps/train-with-me-cloud/infra/openshift/`:
+From `infra/openshift/`:
 
 ```text
 oc apply -f secrets.example.yaml
