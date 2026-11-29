@@ -80,6 +80,11 @@ Configuration names and unresolved external settings are tracked in the
 
 ## V1 Data Migration Direction
 
+The coach–athlete project's new direction is native V2-only transfer. See the
+[native V2 restore audit](docs/import/native-v2-restore-audit.md) for the safety
+gates and known issues that must be resolved before retiring the currently
+implemented legacy support described below.
+
 V2 imports backup JSON exported by the independent V1 application. It does not
 read or mutate V1 browser `localStorage` directly.
 
