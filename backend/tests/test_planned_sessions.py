@@ -2,7 +2,6 @@ from datetime import date
 
 import pytest
 from fastapi import HTTPException
-from fastapi.routing import APIRoute
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -338,11 +337,7 @@ def test_delete_planned_session(db_session: Session) -> None:
 
 
 def test_planned_session_routes_are_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/training-spaces/{training_space_id}/planned-sessions" in route_paths
     assert "/api/training-spaces/{training_space_id}/planned-sessions/{session_id}" in route_paths

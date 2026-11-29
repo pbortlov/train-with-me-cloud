@@ -45,6 +45,17 @@ def require_membership(db: Session, training_space_id: str, user_id: str) -> Tra
     return membership
 
 
+def require_training_write(db: Session, training_space_id: str, user_id: str) -> TrainingSpaceMembership:
+    membership = require_membership(db, training_space_id, user_id)
+    if membership.role not in {TrainingSpaceRole.owner.value, TrainingSpaceRole.athlete.value}:
+        raise workouts_error(
+            "training_read_only",
+            "Coach access is read-only. Only the athlete can change training.",
+            status.HTTP_403_FORBIDDEN,
+        )
+    return membership
+
+
 def get_visible_workout(db: Session, training_space_id: str, workout_id: str, user_id: str) -> tuple[Workout, TrainingSpaceMembership]:
     membership = require_membership(db, training_space_id, user_id)
     workout = db.scalar(
@@ -284,7 +295,7 @@ def create_workout(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db_session)],
 ) -> WorkoutResponse:
-    require_membership(db, training_space_id, current_user.id)
+    require_training_write(db, training_space_id, current_user.id)
     workout = build_workout(training_space_id, payload)
     db.add(workout)
     db.commit()
@@ -327,6 +338,7 @@ def update_workout(
             status.HTTP_403_FORBIDDEN,
         )
 
+    require_training_write(db, training_space_id, current_user.id)
     apply_workout_payload(workout, payload)
     sync_linked_planned_sessions(db, workout)
     db.commit()
@@ -353,6 +365,7 @@ def delete_workout(
             status.HTTP_403_FORBIDDEN,
         )
 
+    require_training_write(db, training_space_id, current_user.id)
     linked_sessions = db.scalars(
         select(PlannedSession).where(
             PlannedSession.training_space_id == training_space_id,

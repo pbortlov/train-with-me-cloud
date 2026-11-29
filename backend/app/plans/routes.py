@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from app.auth.routes import get_current_user
 from app.db.models import PlannedSession, User, Workout
 from app.db.session import get_db_session
-from app.workouts.routes import workouts_error
+from app.workouts.routes import require_training_write, workouts_error
 from app.plans.schemas import PlannedSessionCreateRequest, PlannedSessionResponse, PlannedSessionUpdateRequest
 
 router = APIRouter()
@@ -73,9 +73,7 @@ def create_planned_session(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db_session)],
 ) -> PlannedSessionResponse:
-    from app.workouts.routes import require_membership
-
-    require_membership(db, training_space_id, current_user.id)
+    require_training_write(db, training_space_id, current_user.id)
     validate_linked_workout(db, training_space_id, payload.linked_workout_id)
 
     planned_session = PlannedSession(
@@ -129,6 +127,7 @@ def update_planned_session(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db_session)],
 ) -> PlannedSessionResponse:
+    require_training_write(db, training_space_id, current_user.id)
     planned_session = get_visible_planned_session(db, training_space_id, session_id, current_user.id)
     update_data = payload.model_dump(exclude_unset=True)
 
@@ -164,6 +163,7 @@ def delete_planned_session(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db_session)],
 ) -> None:
+    require_training_write(db, training_space_id, current_user.id)
     planned_session = get_visible_planned_session(db, training_space_id, session_id, current_user.id)
     db.delete(planned_session)
     db.commit()

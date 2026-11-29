@@ -1,6 +1,5 @@
 import pytest
 from fastapi import HTTPException
-from fastapi.routing import APIRoute
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -126,11 +125,7 @@ def test_accepted_invite_cannot_be_reused(db_session: Session) -> None:
 
 
 def test_coach_invite_routes_are_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/training-spaces/{training_space_id}/coach-invites" in route_paths
     assert "/api/coach-invites/{token}" in route_paths

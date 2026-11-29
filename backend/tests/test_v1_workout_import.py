@@ -1,6 +1,5 @@
 import pytest
 from fastapi import HTTPException
-from fastapi.routing import APIRoute
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session
 
@@ -151,10 +150,6 @@ def test_coach_cannot_commit_v1_backup(db_session: Session) -> None:
 
 
 def test_v1_import_commit_route_is_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/imports/v1/commit" in route_paths

@@ -8,7 +8,7 @@ from app.auth.routes import get_current_user
 from app.db.models import TrainingGoal, TrainingGoalActivity, User
 from app.db.session import get_db_session
 from app.goals.schemas import GoalActivity, TrainingGoalResponse, TrainingGoalUpsertRequest
-from app.workouts.routes import require_membership
+from app.workouts.routes import require_membership, require_training_write
 
 router = APIRouter()
 
@@ -55,7 +55,7 @@ def upsert_training_goal(
     current_user: Annotated[User, Depends(get_current_user)],
     db: Annotated[Session, Depends(get_db_session)],
 ) -> TrainingGoalResponse:
-    require_membership(db, training_space_id, current_user.id)
+    require_training_write(db, training_space_id, current_user.id)
     if activity not in {item.value for item in TrainingGoalActivity}:
         raise goals_error("invalid_goal_activity", "Goal activity is not supported.", status.HTTP_400_BAD_REQUEST)
 

@@ -1,6 +1,5 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
-from fastapi.routing import APIRoute
 
 from app.auth.routes import register_user
 from app.auth.schemas import RegisterRequest
@@ -59,11 +58,7 @@ def test_upsert_training_goal_creates_and_updates() -> None:
 
 
 def test_training_goal_routes_are_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/training-spaces/{training_space_id}/goals" in route_paths
     assert "/api/training-spaces/{training_space_id}/goals/{activity}" in route_paths
