@@ -6,6 +6,26 @@ The local-first V1 PWA remains independently maintained in the
 [`train-with-me`](https://github.com/pbortlov/train-with-me) repository. V2
 imports V1 backup JSON but does not share V1 runtime code or browser storage.
 
+## Coach training permissions
+
+Connected coaches can review training but cannot create, edit, delete, schedule,
+or complete athlete workouts, plans, goals, or programs through the API. Athlete
+and owner write access is unchanged. These checks apply to manual and imported
+workouts regardless of legacy edit flags. Unrelated accounts cannot access the
+training space, and a revoked membership cannot reuse its old token for access.
+
+Existing suggestion endpoints are a separate proposal workflow, not permission
+to directly change training. UI control visibility is not the security boundary;
+the server enforces these restrictions. See
+[the coach permission decision](docs/adr/0004-coach-suggestions-not-direct-edits.md).
+
+Run the focused HTTP regression checks from `backend/` after installing the dev
+dependencies:
+
+```bash
+python -m pytest -q tests/test_coach_read_only_http.py
+```
+
 ## Repository Shape
 
 - `frontend/`: React, Vite, TypeScript, and PWA frontend.

@@ -1,6 +1,5 @@
 import pytest
 from fastapi import HTTPException
-from fastapi.routing import APIRoute
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -102,11 +101,7 @@ def test_other_user_cannot_view_private_training_space(db_session: Session) -> N
 
 
 def test_training_space_routes_are_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/training-spaces" in route_paths
     assert "/api/training-spaces/{training_space_id}" in route_paths

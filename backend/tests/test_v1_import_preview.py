@@ -1,4 +1,3 @@
-from fastapi.routing import APIRoute
 
 from app.imports.routes import preview_v1_backup
 from app.main import app
@@ -60,10 +59,6 @@ def test_preview_v1_backup_reports_unsupported_top_level_fields() -> None:
 
 
 def test_v1_import_preview_route_is_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/imports/v1/preview" in route_paths

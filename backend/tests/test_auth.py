@@ -1,6 +1,5 @@
 import pytest
 from fastapi import HTTPException
-from fastapi.routing import APIRoute
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
@@ -120,11 +119,7 @@ def test_me_returns_current_user(db_session: Session) -> None:
 
 
 def test_auth_routes_are_registered() -> None:
-    route_paths = {
-        route.path
-        for route in app.routes
-        if isinstance(route, APIRoute)
-    }
+    route_paths = app.openapi()["paths"]
 
     assert "/api/auth/register" in route_paths
     assert "/api/auth/login" in route_paths
